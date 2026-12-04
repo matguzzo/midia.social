@@ -19,8 +19,9 @@ git fetch --quiet --tags origin
 PREV="$(git rev-parse HEAD)"
 NEXT="$(git rev-parse "${REF}^{commit}")"
 
-if [ "$PREV" = "$NEXT" ]; then
-  echo "Already on $(git log -1 --format='%h %s')"; exit 0
+up_now() { curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/"; }
+if [ "$PREV" = "$NEXT" ] && up_now; then
+  echo "Already live on $(git log -1 --format='%h %s')"; exit 0
 fi
 
 echo "Deploying $(git log -1 --format='%h %s' "$NEXT")"
@@ -29,7 +30,7 @@ git checkout --quiet --detach "$NEXT"
 start() { docker compose up -d --build --remove-orphans; }
 healthy() {
   for _ in $(seq 1 30); do
-    curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/" && return 0
+    up_now && return 0
     sleep 2
   done
   return 1
