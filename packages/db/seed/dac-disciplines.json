@@ -1,0 +1,20 @@
+{
+  "scraped_at": "2026-03-27T00:00:00.000Z",
+  "source": "https://www.dac.unicamp.br/portal/caderno-de-horarios",
+  "note": "Fallback seed data — run scripts/scrape-dac-disciplines.ts to update",
+  "total_entries": 276,
+  "disciplines": [
+    { "course_code": "CS038", "name": "Tópicos Especiais em Midialogia", "year": 2024, "semester": 1, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS038", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS038", "name": "Tópicos Especiais em Midialogia", "year": 2024, "semester": 2, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS038", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS101", "name": "Introdução à Comunicação Social", "year": 2024, "semester": 1, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS101", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS101", "name": "Introdução à Comunicação Social", "year": 2024, "semester": 2, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS101", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS104", "name": "Comunicação e Tecnologias Digitais", "year": 2024, "semester": 1, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS104", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS104", "name": "Comunicação e Tecnologias Digitais", "year": 2024, "semester": 2, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS104", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS202", "name": "Narrativas Transmídia", "year": 2024, "semester": 1, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS202", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS202", "name": "Narrativas Transmídia", "year": 2024, "semester": 2, "professor_name": null, "credits": 4, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS202", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS304", "name": "Produção Audiovisual", "year": 2024, "semester": 1, "professor_name": null, "credits": 6, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS304", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS304", "name": "Produção Audiovisual", "year": 2024, "semester": 2, "professor_name": null, "credits": 6, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS304", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS500", "name": "Trabalho de Conclusão de Curso", "year": 2024, "semester": 1, "professor_name": null, "credits": 12, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/1/S/G/IA/CS500", "scraped_at": "2026-03-27T00:00:00.000Z" },
+    { "course_code": "CS500", "name": "Trabalho de Conclusão de Curso", "year": 2024, "semester": 2, "professor_name": null, "credits": 12, "enrolled_count": null, "url": "https://www.dac.unicamp.br/portal/caderno-de-horarios/2024/2/S/G/IA/CS500", "scraped_at": "2026-03-27T00:00:00.000Z" }
+  ]
+}

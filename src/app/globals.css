@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NOKIA PIXEL AESTHETIC — CSS Custom Properties
+   midialogia.social v4
+   Reference device: Nokia N70 / Nokia 5800 XpressMusic (S60)
+   ============================================================ */
+
+:root {
+  /* Backgrounds — pure black */
+  --nokia-bg:             #000000;   /* Pure black — maximum contrast */
+  --nokia-surface:        #0a0a0a;   /* Slightly lifted black for cards */
+  --nokia-surface-raised: #141414;   /* Hover/raised state */
+
+  /* Borders — lighter for visibility on black */
+  --nokia-border:         #2a2a2a;    /* Subtle dark grey borders */
+  --nokia-border-strong:  #404040;   /* Strong borders for active states */
+
+  /* Brand — keep Nokia blue for active/selected states */
+  --nokia-primary:        #0077c8;    /* Nokia blue — links, active nav */
+  --nokia-primary-dim:    #004a80;   /* Pressed state */
+
+  /* Accent — LCD cyan — timestamps, highlights */
+  --nokia-accent:         #00d4ff;   /* Brighter cyan for black bg */
+  --nokia-accent-dim:     #0099bb;   /* Dimmer cyan */
+
+  /* Text — white on black */
+  --nokia-text:           #ffffff;    /* Pure white primary text */
+  --nokia-text-secondary: #a0a0a0;   /* Light grey secondary text */
+  --nokia-text-muted:     #505050;   /* Dark grey muted text */
+
+  /* Status */
+  --nokia-success:        #00cc44;   /* Bright green on black */
+  --nokia-success-dim:    #003311;   /* Dim green background */
+  --nokia-warning:        #ffcc00;   /* Amber on black */
+  --nokia-danger:         #ff3333;   /* Red on black */
+  --nokia-error:          #ff3333;   /* Red on black */
+  --nokia-error-dim:      #330011;   /* Dim red background */
+}
+
+@theme inline {
+  --color-background: var(--nokia-bg);
+  --color-foreground: var(--nokia-text);
+  --font-sans: 'VT323', monospace;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  /* Nokia color tokens as Tailwind classes */
+  --color-nokia-bg:        #000000;
+  --color-nokia-surface:   #0a0a0a;
+  --color-nokia-raised:    #141414;
+  --color-nokia-border:        #2a2a2a;
+  --color-nokia-border-strong: #404040;
+  --color-nokia-primary:   #0077c8;
+  --color-nokia-primary-dim: #004a80;
+  --color-nokia-accent:   #00d4ff;
+  --color-nokia-accent-dim: #0099bb;
+  --color-nokia-text:      #ffffff;
+  --color-nokia-text-secondary: #a0a0a0;
+  --color-nokia-text-muted: #505050;
+  --color-nokia-success:   #00cc44;
+  --color-nokia-warning:   #ffcc00;
+  --color-nokia-danger:    #ff3333;
+}
+
+/* ============================================================
+   BASE TYPOGRAPHY
+   ============================================================ */
+
+/* VT323 applied to html so ALL elements inherit it by default */
+html {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+body {
+  background-color: var(--nokia-bg);
+  color: var(--nokia-text);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* Explicit font-family on ALL text elements to ensure VT323 everywhere */
+p, span, a, button, input, label, li, td, th,
+.text-lg, .text-base, .text-sm, .text-xs {
+  font-family: 'VT323', monospace;
+}
+
+h1 {
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  color: var(--nokia-text);
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--nokia-text);
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  color: var(--nokia-text);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   GLOBAL OVERRIDES — NOKIA PIXEL RULES
+   ============================================================ */
+
+/* Kill ALL border-radius site-wide — Nokia had no rounded corners */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Kill ALL transitions — old phones were instant */
+* {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+/* Allow 50ms snappy bevel flip on primary button press only */
+.nokia-btn:active {
+  transition-duration: 50ms;
+}
+
+/* ============================================================
+   NOKIA COMPONENT UTILITIES
+   ============================================================ */
+
+/* Nokia card — flat panel with 4px pixel borders */
+.nokia-card {
+  background-color: var(--nokia-surface);
+  border: 4px solid var(--nokia-border);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.nokia-card:hover {
+  border-color: var(--nokia-border-strong);
+}
+
+/* Primary CTA button — 3D pixel bevel effect */
+.nokia-btn-primary {
+  background-color: var(--nokia-primary);
+  color: var(--nokia-text);
+  border: 4px solid;
+  border-top-color:    var(--nokia-primary);
+  border-left-color:   var(--nokia-primary);
+  border-right-color:  var(--nokia-primary-dim);
+  border-bottom-color: var(--nokia-primary-dim);
+  padding: 8px 20px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nokia-btn-primary:active {
+  border-top-color:    var(--nokia-primary-dim);
+  border-left-color:   var(--nokia-primary-dim);
+  border-right-color: var(--nokia-primary);
+  border-bottom-color: var(--nokia-primary);
+  background-color: var(--nokia-primary-dim);
+}
+
+/* Ghost/secondary button */
+.nokia-btn-ghost {
+  background-color: transparent;
+  color: var(--nokia-text-secondary);
+  border: 4px solid var(--nokia-border);
+  padding: 8px 20px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nokia-btn-ghost:hover {
+  background-color: var(--nokia-surface-raised);
+  border-color: var(--nokia-border-strong);
+  color: var(--nokia-text);
+}
+
+/* Danger / destructive button */
+.nokia-btn-danger {
+  background-color: var(--nokia-danger);
+  color: var(--nokia-text);
+  border: 4px solid;
+  border-top-color:    var(--nokia-danger);
+  border-left-color:   var(--nokia-danger);
+  border-right-color:  #aa0000;
+  border-bottom-color: #aa0000;
+  padding: 8px 20px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nokia-btn-danger:active {
+  border-top-color:  #aa0000;
+  border-left-color: #aa0000;
+  border-right-color: var(--nokia-danger);
+  border-bottom-color: var(--nokia-danger);
+  background-color: #aa0000;
+}
+
+/* Inset input style — like a recessed LCD field */
+.nokia-input {
+  background-color: var(--nokia-bg);
+  color: var(--nokia-text);
+  border: 4px solid var(--nokia-border);
+  border-right-color: var(--nokia-border-strong);
+  border-bottom-color: var(--nokia-border-strong);
+  padding: 10px 14px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  outline: none;
+  width: 100%;
+}
+
+.nokia-input:focus {
+  border-color: var(--nokia-primary);
+}
+
+.nokia-input::placeholder {
+  color: var(--nokia-text-muted);
+}
+
+/* Status badge */
+.nokia-badge {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  padding: 4px 10px;
+  border: 2px solid;
+  background-color: transparent;
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.nokia-badge-success {
+  border-color: var(--nokia-success);
+  color: var(--nokia-success);
+  background-color: rgba(0, 204, 68, 0.15);
+}
+
+.nokia-badge-warning {
+  border-color: var(--nokia-warning);
+  color: var(--nokia-warning);
+  background-color: rgba(255, 204, 0, 0.15);
+}
+
+.nokia-badge-accent {
+  border-color: var(--nokia-accent);
+  color: var(--nokia-accent);
+  background-color: rgba(0, 212, 255, 0.15);
+}
+
+.nokia-badge-muted {
+  border-color: var(--nokia-text-muted);
+  color: var(--nokia-text-muted);
+  background-color: rgba(61, 74, 96, 0.15);
+}
+
+/* Heading accent line — 4px cyan underline for page headings */
+.nokia-heading-line {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    var(--nokia-accent) 0%,
+    var(--nokia-accent) 60px,
+    transparent 60px
+  );
+  margin-bottom: 12px;
+  margin-top: 4px;
+}
+
+/* Nokia avatar — circular (exception to hard-edges for avatars) */
+.nokia-avatar {
+  width: var(--avatar-size, 40px);
+  height: var(--avatar-size, 40px);
+  border-radius: 50%;
+  background-color: var(--nokia-primary-dim);
+  border: 2px solid var(--nokia-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'VT323', monospace;
+  font-size: calc(var(--avatar-size, 40px) * 0.4);
+  color: var(--nokia-text);
+  flex-shrink: 0;
+}
+
+.nokia-avatar-sm {
+  --avatar-size: 40px;
+}
+
+.nokia-avatar-md {
+  --avatar-size: 64px;
+}
+
+.nokia-avatar-lg {
+  --avatar-size: 96px;
+}
+
+.nokia-avatar-xl {
+  --avatar-size: 120px;
+}
+
+/* Pixel dot handle for sheets (Nokia classic indicator) */
+.nokia-sheet-handle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.nokia-sheet-handle-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--nokia-text-muted);
+}
+
+/* Logo wordmark — Press Start 2P only */
+.logo-wordmark {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--nokia-text);
+}
+
+/* Nav link */
+.nokia-nav-link {
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--nokia-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 2px solid transparent;
+}
+
+.nokia-nav-link:hover {
+  color: var(--nokia-text);
+  background-color: var(--nokia-surface-raised);
+}
+
+.nokia-nav-link.active {
+  color: var(--nokia-primary);
+  background-color: var(--nokia-surface-raised);
+  border-color: var(--nokia-border-strong);
+}
+
+/* Nav link mobile — smaller */
+.nokia-nav-link-mobile {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--nokia-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  flex: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nokia-nav-link-mobile:hover {
+  color: var(--nokia-text);
+}
+
+.nokia-nav-link-mobile.active {
+  color: var(--nokia-primary);
+}
+
+/* Divider */
+.nokia-divider {
+  height: 4px;
+  background-color: var(--nokia-border);
+  width: 100%;
+}
+
+/* Section label — uppercase-ish Nokia label style */
+.nokia-section-label {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: var(--nokia-text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Discipline/semester badge */
+.nokia-semester-badge {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  padding: 4px 10px;
+  background-color: rgba(0, 212, 255, 0.15);
+  border: 2px solid var(--nokia-accent);
+  color: var(--nokia-accent);
+}
+
+/* Type badge */
+.nokia-type-badge {
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  padding: 4px 10px;
+  background-color: rgba(0, 119, 200, 0.15);
+  border: 2px solid var(--nokia-primary);
+  color: var(--nokia-primary);
+}

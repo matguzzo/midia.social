@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /feed
+Disallow: /roster
+Disallow: /profile
+Disallow: /trabalhos
+Disallow: /disciplinas
+Disallow: /professores
+Disallow: /projetos
+Disallow: /pending
+Disallow: /rejected
+
+Sitemap: https://midialogia.social/sitemap.xml
