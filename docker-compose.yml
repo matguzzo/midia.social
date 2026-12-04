@@ -9,7 +9,7 @@ services:
     environment:
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
     ports:
-      - "3010:3000"
+      - "127.0.0.1:3010:3000"
     restart: unless-stopped
     env_file:
       - .env
