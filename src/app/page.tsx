@@ -309,6 +309,23 @@ export default function HomePage() {
           </span>
         </div>
       </div>
+
+      <p
+        className="mt-16"
+        style={{
+          fontFamily: "'VT323', monospace",
+          fontSize: "16px",
+          color: "var(--nokia-text-muted)",
+        }}
+      >
+        feito por{" "}
+        <a
+          href="https://cult.tools"
+          style={{ color: "var(--nokia-text-muted)", textDecoration: "underline" }}
+        >
+          cult.tools
+        </a>
+      </p>
     </div>
   );
 }
