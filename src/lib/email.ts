@@ -10,6 +10,7 @@ const SMTP_PORT = Number(process.env.SMTP_PORT ?? 587);
 const SMTP_USER = process.env.SMTP_USER;
 const SMTP_PASS = process.env.SMTP_PASS;
 const FROM_EMAIL = process.env.EMAIL_FROM ?? `Midialogia.social <${SMTP_USER}>`;
+const REPLY_TO = process.env.EMAIL_REPLY_TO;
 
 function getTransport() {
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
@@ -43,6 +44,7 @@ export async function sendApprovalEmail({ to, memberName }: ApprovalEmailParams)
   try {
     return await transport.sendMail({
     from: FROM_EMAIL,
+    replyTo: REPLY_TO,
     to,
     subject: "🎉 Seu cadastro no Midialogia.social foi aprovado!",
     html: `
@@ -124,7 +126,7 @@ export async function sendApprovalEmail({ to, memberName }: ApprovalEmailParams)
             <td style="padding:20px 32px;border-top:1px solid #27272a;">
               <p style="margin:0;font-size:11px;color:#3f3f46;line-height:1.6;">
                 Midialogia.social — Rede Comunitária de Ex-Alunos da Comunicação Social/UNICAMP<br/>
-                Este é um e-mail automático. Não responda diretamente esta mensagem.<br/>
+                Feito por <a href="https://cult.tools" style="color:#52525b;">cult.tools</a>. Dúvidas? Responda este e-mail.<br/>
                 <a href="https://midialogia.social/privacidade" style="color:#52525b;">Política de Privacidade</a>
                 ·
                 <a href="https://midialogia.social/termos" style="color:#52525b;">Termos de Uso</a>
@@ -158,6 +160,7 @@ Se tiver dúvidas, responda a este e-mail ou entre em contato pela plataforma.
 
 ---
 Midialogia.social — Rede Comunitária de Ex-Alunos da Comunicação Social/UNICAMP
+Feito por cult.tools — https://cult.tools
 Política de Privacidade: https://midialogia.social/privacidade
 Termos de Uso: https://midialogia.social/termos
     `.trim(),
