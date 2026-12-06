@@ -81,6 +81,9 @@ body {
   font-size: 18px;
   letter-spacing: 0.02em;
   line-height: 1.4;
+  /* keep content clear of the notch in landscape (viewport-fit=cover) */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /* Explicit font-family on ALL text elements to ensure VT323 everywhere */
