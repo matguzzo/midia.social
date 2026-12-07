@@ -102,7 +102,7 @@ export default async function DashboardLayout({
         />
       )}
       <Nav isAdmin={member.is_admin} />
-      <main className="pb-20 md:pb-0 md:pt-16">{children}</main>
+      <main className="pb-[calc(5rem_+_env(safe-area-inset-bottom))] md:pb-0 md:pt-16">{children}</main>
     </div>
   );
 }

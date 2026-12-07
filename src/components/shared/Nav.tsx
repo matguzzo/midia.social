@@ -51,7 +51,7 @@ function MenuSheet({
       {/* Backdrop */}
       <div
         className={`fixed inset-0 z-[80] bg-black transition-opacity duration-200 ${
-          open ? "opacity-90 pointer-events-none" : "opacity-0 pointer-events-none"
+          open ? "opacity-90 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={onClose}
         aria-hidden="true"
@@ -148,7 +148,7 @@ export default function Nav({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Mobile: fixed bottom bar */}
       <nav
         className="fixed left-0 right-0 z-50 bg-nokia-surface border-t-4 border-nokia-border flex md:hidden"
-        style={{ bottom: 0, paddingBottom: "env(safe-area-inset-bottom)" }}
+        style={{ bottom: 0, paddingBottom: "max(env(safe-area-inset-bottom), 10px)" }}
       >
         <div className="flex flex-1 justify-around">
           {mobileLinks.map(({ href, label, Icon }) => {

@@ -27,32 +27,36 @@ export default function MemberCard({ member }: MemberCardProps) {
 
   const content = (
     <>
-      {/* Avatar */}
-      {member.avatar_url ? (
-        <img
-          src={member.avatar_url}
-          alt={name}
-          className="w-16 h-16 object-cover"
-          style={{ borderRadius: "50%" }}
-        />
-      ) : (
-        <div
-          className="w-16 h-16 flex items-center justify-center text-lg font-semibold"
-          style={{
-            backgroundColor: isVerified
-              ? "var(--nokia-primary)"
-              : "var(--nokia-border-strong)",
-            color: isVerified ? "var(--nokia-text)" : "var(--nokia-text-muted)",
-          }}
-        >
-          {initials}
-        </div>
-      )}
+      {/* Cover: photo or initials, edge to edge */}
+      <div className="w-full aspect-[4/3] overflow-hidden border-b-4 border-nokia-border">
+        {member.avatar_url ? (
+          <img
+            src={member.avatar_url}
+            alt={name}
+            className="w-full h-full object-cover"
+            style={{ objectPosition: "center 30%" }}
+          />
+        ) : (
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{
+              backgroundColor: isVerified
+                ? "var(--nokia-primary)"
+                : "var(--nokia-border-strong)",
+              color: isVerified ? "var(--nokia-text)" : "var(--nokia-text-muted)",
+              fontFamily: "'Press Start 2P', monospace",
+              fontSize: "clamp(20px, 6vw, 32px)",
+            }}
+          >
+            {initials}
+          </div>
+        )}
+      </div>
 
       {/* Info */}
-      <div className="w-full min-w-0 text-center">
+      <div className="w-full min-w-0 p-3 text-left">
         <p
-          className={`font-medium text-sm truncate ${
+          className={`font-medium truncate ${
             isVerified ? "text-nokia-text" : "text-nokia-text-muted"
           }`}
         >
@@ -80,7 +84,7 @@ export default function MemberCard({ member }: MemberCardProps) {
     return (
       <a
         href={`/profile/${member.id}`}
-        className={`p-4 flex flex-col items-center text-center gap-3 ${wrapperClass}`}
+        className={`flex flex-col overflow-hidden ${wrapperClass}`}
       >
         {content}
       </a>
@@ -89,7 +93,7 @@ export default function MemberCard({ member }: MemberCardProps) {
 
   return (
     <div
-      className={`p-4 flex flex-col items-center text-center gap-3 ${wrapperClass}`}
+      className={`flex flex-col overflow-hidden ${wrapperClass}`}
     >
       {content}
     </div>
