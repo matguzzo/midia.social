@@ -187,11 +187,11 @@ export default function ProjetosClient({ projetos, currentMemberId }: Props) {
               <Link
                 key={t.id}
                 href={`/projetos/${t.id}`}
-                className="bg-nokia-surface border-4 border-nokia-border p-5 flex flex-col gap-3 hover:border-nokia-border-strong hover:bg-nokia-raised transition-colors"
+                className="bg-nokia-surface border-4 border-nokia-border flex flex-col overflow-hidden hover:border-nokia-border-strong hover:bg-nokia-raised transition-colors"
               >
-                {/* Thumbnail */}
+                {/* Thumbnail, edge to edge */}
                 {t.thumbnail_url && (
-                  <div className="aspect-video overflow-hidden" style={{ backgroundColor: "var(--nokia-raised)" }}>
+                  <div className="aspect-video overflow-hidden border-b-4 border-nokia-border bg-nokia-raised">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={t.thumbnail_url}
@@ -201,6 +201,7 @@ export default function ProjetosClient({ projetos, currentMemberId }: Props) {
                   </div>
                 )}
 
+                <div className="p-5 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="text-sm text-nokia-text leading-snug flex-1">
                     {t.title}
@@ -243,7 +244,7 @@ export default function ProjetosClient({ projetos, currentMemberId }: Props) {
                     </span>
                   )}
                   {statusInfo && (
-                    <span className="text-xs px-2 py-0.5" style={statusInfo.style}>
+                    <span className="text-xs px-2 py-1" style={statusInfo.style}>
                       {statusInfo.label}
                     </span>
                   )}
@@ -252,6 +253,7 @@ export default function ProjetosClient({ projetos, currentMemberId }: Props) {
                 {displayName && (
                   <p className="text-xs text-nokia-text-muted">por {displayName}</p>
                 )}
+                </div>
               </Link>
             );
           })}
