@@ -1,18 +1,28 @@
 /**
- * Email sending via Resend.
+ * Email sending over SMTP.
  * Only used in Server Actions and API routes — never import in client components.
  */
 
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
-const RESEND_API_KEY = process.env.RESEND_API_KEY;
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? "Midialogia.social <noreply@midialogia.social>";
+const SMTP_HOST = process.env.SMTP_HOST;
+const SMTP_PORT = Number(process.env.SMTP_PORT ?? 587);
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_PASS = process.env.SMTP_PASS;
+const FROM_EMAIL = process.env.EMAIL_FROM ?? `Midialogia.social <${SMTP_USER}>`;
+const REPLY_TO = process.env.EMAIL_REPLY_TO;
 
-function getClient() {
-  if (!RESEND_API_KEY) {
+function getTransport() {
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
     return null;
   }
-  return new Resend(RESEND_API_KEY);
+  return nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
+    requireTLS: SMTP_PORT !== 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+  });
 }
 
 interface ApprovalEmailParams {
@@ -24,15 +34,17 @@ interface ApprovalEmailParams {
  * Send an approval confirmation email to a newly approved member.
  */
 export async function sendApprovalEmail({ to, memberName }: ApprovalEmailParams) {
-  const resend = getClient();
+  const transport = getTransport();
 
-  if (!resend) {
-    console.warn("[sendApprovalEmail] RESEND_API_KEY not set, skipping email");
+  if (!transport) {
+    console.warn("[sendApprovalEmail] SMTP not configured, skipping email");
     return null;
   }
 
-  const { data, error } = await resend.emails.send({
+  try {
+    return await transport.sendMail({
     from: FROM_EMAIL,
+    replyTo: REPLY_TO,
     to,
     subject: "🎉 Seu cadastro no Midialogia.social foi aprovado!",
     html: `
@@ -114,7 +126,7 @@ export async function sendApprovalEmail({ to, memberName }: ApprovalEmailParams)
             <td style="padding:20px 32px;border-top:1px solid #27272a;">
               <p style="margin:0;font-size:11px;color:#3f3f46;line-height:1.6;">
                 Midialogia.social — Rede Comunitária de Ex-Alunos da Comunicação Social/UNICAMP<br/>
-                Este é um e-mail automático. Não responda diretamente esta mensagem.<br/>
+                Feito por <a href="https://cult.tools" style="color:#52525b;">cult.tools</a>. Dúvidas? Responda este e-mail.<br/>
                 <a href="https://midialogia.social/privacidade" style="color:#52525b;">Política de Privacidade</a>
                 ·
                 <a href="https://midialogia.social/termos" style="color:#52525b;">Termos de Uso</a>
@@ -148,17 +160,15 @@ Se tiver dúvidas, responda a este e-mail ou entre em contato pela plataforma.
 
 ---
 Midialogia.social — Rede Comunitária de Ex-Alunos da Comunicação Social/UNICAMP
+Feito por cult.tools — https://cult.tools
 Política de Privacidade: https://midialogia.social/privacidade
 Termos de Uso: https://midialogia.social/termos
     `.trim(),
-  });
-
-  if (error) {
-    console.error("[sendApprovalEmail] Resend error:", error);
+    });
+  } catch (error) {
+    console.error("[sendApprovalEmail] SMTP error:", error);
     return null;
   }
-
-  return data;
 }
 
 function escapeHtml(text: string): string {
