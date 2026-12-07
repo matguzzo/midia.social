@@ -148,7 +148,7 @@ export default function Nav({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Mobile: fixed bottom bar */}
       <nav
         className="fixed left-0 right-0 z-50 bg-nokia-surface border-t-4 border-nokia-border flex md:hidden"
-        style={{ bottom: 0, paddingBottom: "env(safe-area-inset-bottom)" }}
+        style={{ bottom: 0, paddingBottom: "max(env(safe-area-inset-bottom), 10px)" }}
       >
         <div className="flex flex-1 justify-around">
           {mobileLinks.map(({ href, label, Icon }) => {

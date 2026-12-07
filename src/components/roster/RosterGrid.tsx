@@ -51,7 +51,7 @@ export default function RosterGrid({ members }: { members: Member[] }) {
           <select
             value={cohort}
             onChange={(e) => setCohort(e.target.value)}
-            className="nokia-input"
+            className="nokia-input sm:!w-56 sm:flex-none"
           >
             <option value="">Todas as turmas</option>
             {cohortYears.map((y) => (
