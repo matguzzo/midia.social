@@ -45,7 +45,7 @@ export default function ProfileView({
   const props = [
     { k: "Turma", v: m.cohort_year ? String(m.cohort_year) : null },
     { k: "Função", v: m.current_role },
-    { k: "Onde", v: m.current_organization },
+    { k: "Afiliação", v: m.current_organization },
     { k: "Cidade", v: m.current_location },
   ].filter((p): p is { k: string; v: string } => !!p.v);
 
@@ -57,34 +57,28 @@ export default function ProfileView({
 
   return (
     <div className="max-w-3xl mx-auto sm:px-4 sm:py-6">
-      {/* Cover */}
-      <div className="relative overflow-hidden aspect-[4/5] sm:aspect-[16/7] sm:border-4 sm:border-b-0 sm:border-nokia-border">
-        {m.avatar_url ? (
+      {/* Cover: the photo is shown whole; a blurred copy fills the background */}
+      <div className="relative overflow-hidden bg-nokia-surface sm:border-4 sm:border-b-0 sm:border-nokia-border">
+        {m.avatar_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={m.avatar_url}
-            alt={name}
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: "center 30%" }}
+            alt=""
+            aria-hidden
+            className="absolute w-full h-full object-cover"
+            style={{ inset: 0, transform: "scale(1.3)", filter: "blur(28px) saturate(1.2)", opacity: 0.55 }}
           />
-        ) : (
-          <div
-            className="absolute inset-0 flex items-center justify-center text-nokia-text"
-            style={{ ...pixel, backgroundColor: "var(--nokia-primary)", fontSize: "clamp(40px, 12vw, 72px)" }}
-          >
-            {getInitials(name)}
-          </div>
         )}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 85%, var(--nokia-surface) 100%)",
+              "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 80%, var(--nokia-surface) 100%)",
           }}
         />
 
         {isOwn && (
-          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-stretch gap-2">
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex items-stretch gap-2">
             <Link href="/profile?edit=1" className="nokia-btn-primary">
               Editar perfil
             </Link>
@@ -92,11 +86,28 @@ export default function ProfileView({
           </div>
         )}
 
-        <div className="absolute left-4 right-4 bottom-4 sm:left-7 sm:right-7 sm:bottom-6">
-          <h1 className="text-nokia-text leading-none" style={{ fontSize: "clamp(36px, 7vw, 48px)" }}>
-            {name}
-          </h1>
-          {m.pronouns && <p className="text-nokia-text-secondary mt-1">{m.pronouns}</p>}
+        <div className="relative flex flex-col items-center text-center gap-5 px-5 pt-16 pb-6 sm:flex-row sm:items-end sm:text-left sm:gap-7 sm:p-7">
+          {m.avatar_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={m.avatar_url}
+              alt={name}
+              className="w-56 h-56 sm:w-48 sm:h-48 object-cover border-4 border-nokia-border-strong shrink-0"
+            />
+          ) : (
+            <div
+              className="w-56 h-56 sm:w-48 sm:h-48 flex items-center justify-center text-nokia-text border-4 border-nokia-border-strong shrink-0"
+              style={{ ...pixel, backgroundColor: "var(--nokia-primary)", fontSize: "44px" }}
+            >
+              {getInitials(name)}
+            </div>
+          )}
+          <div className="min-w-0">
+            <h1 className="text-nokia-text leading-none" style={{ fontSize: "clamp(36px, 7vw, 48px)" }}>
+              {name}
+            </h1>
+            {m.pronouns && <p className="text-nokia-text-secondary mt-1">{m.pronouns}</p>}
+          </div>
         </div>
       </div>
 
